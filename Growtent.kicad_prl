@@ -58,9 +58,9 @@
   },
   "git": {
     "integration_disabled": false,
-    "repo_type": "https",
-    "repo_username": "ghostlettuce",
-    "ssh_key": ""
+    "repo_type": "ssh",
+    "repo_username": "git",
+    "ssh_key": "/Users/anunciada/.ssh/id_ed25519"
   },
   "meta": {
     "filename": "Growtent.kicad_prl",
