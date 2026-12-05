@@ -6,13 +6,10 @@
 	(paper "A4")
 	(title_block
 		(title "Growtent Controller")
-		(date "2026-11-30")
-		(rev "v1.1")
+		(date "2026-12-05")
+		(rev "v1.2")
 		(company "Rafael Anunciada")
-		(comment 1 "Adição de terminal para segundo STH31 (I2C) para temp. e rh exterior")
-		(comment 2 "Adição de buck converter de 24V para 5V e revisão da proteção do rail de 24V")
-		(comment 3 "Adição de led's indicadores de tensão nos rails de 5V e 24V pós circuito de proteção")
-		(comment 4 "Adição de led de heartbeat do RPi e buzzer para alertas")
+		(comment 1 "Correção dos valores do divisor resistivo da leitura de UPS e acrescento do D_Zener")
 	)
 	(lib_symbols
 		(symbol "Connector:Conn_01x02_Pin"
@@ -3900,6 +3897,172 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Device:D_Zener"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "D"
+				(at 0 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "D_Zener"
+				(at 0 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Zener diode"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "diode"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "TO-???* *_Diode_* *SingleDiode* D_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "D_Zener_0_1"
+				(polyline
+					(pts
+						(xy -1.27 -1.27) (xy -1.27 1.27) (xy -0.762 1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 0) (xy -1.27 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 -1.27) (xy 1.27 1.27) (xy -1.27 0) (xy 1.27 -1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "D_Zener_1_1"
+				(pin passive line
+					(at -3.81 0 0)
+					(length 2.54)
+					(name "K"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 3.81 0 180)
+					(length 2.54)
+					(name "A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Device:L"
 			(pin_numbers
 				(hide yes)
@@ -6348,7 +6511,7 @@
 	)
 	(text "5V_Pre_UPS"
 		(exclude_from_sim no)
-		(at 266.7 147.32 0)
+		(at 267.97 147.32 0)
 		(effects
 			(font
 				(size 1.016 1.016)
@@ -6444,7 +6607,7 @@
 	)
 	(text "GND"
 		(exclude_from_sim no)
-		(at 266.7 149.86 0)
+		(at 267.97 149.86 0)
 		(effects
 			(font
 				(size 1.016 1.016)
@@ -6660,6 +6823,12 @@
 		(uuid "5b59f7b1-bbc8-4e81-994c-dd5e409d9970")
 	)
 	(junction
+		(at 255.27 157.48)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "5e0f2ecb-310c-4402-8f99-063623a273f0")
+	)
+	(junction
 		(at 50.8 152.4)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -6730,6 +6899,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "8369288c-dacc-4f14-b985-2e6aef861c23")
+	)
+	(junction
+		(at 251.46 148.59)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "847d1c3f-bdf2-4e74-bdfa-80305bb5e170")
 	)
 	(junction
 		(at 187.96 40.64)
@@ -6930,7 +7105,7 @@
 		(uuid "f759b3a5-403b-4b5c-a93c-4c01dffdac19")
 	)
 	(junction
-		(at 254 148.59)
+		(at 255.27 148.59)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "fc76a194-9249-4b5d-8ec2-fbb6d4cc48c2")
@@ -7107,7 +7282,7 @@
 	)
 	(wire
 		(pts
-			(xy 256.54 149.86) (xy 256.54 157.48)
+			(xy 257.81 149.86) (xy 257.81 157.48)
 		)
 		(stroke
 			(width 0)
@@ -8007,7 +8182,7 @@
 	)
 	(wire
 		(pts
-			(xy 259.08 149.86) (xy 256.54 149.86)
+			(xy 260.35 149.86) (xy 257.81 149.86)
 		)
 		(stroke
 			(width 0)
@@ -8187,7 +8362,7 @@
 	)
 	(wire
 		(pts
-			(xy 259.08 147.32) (xy 256.54 147.32)
+			(xy 260.35 147.32) (xy 257.81 147.32)
 		)
 		(stroke
 			(width 0)
@@ -8387,6 +8562,16 @@
 	)
 	(wire
 		(pts
+			(xy 251.46 156.21) (xy 251.46 157.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7e557e3d-d893-420b-ba98-a22cb9a13270")
+	)
+	(wire
+		(pts
 			(xy 105.41 152.4) (xy 109.22 152.4)
 		)
 		(stroke
@@ -8547,7 +8732,7 @@
 	)
 	(wire
 		(pts
-			(xy 254 148.59) (xy 254 149.86)
+			(xy 255.27 148.59) (xy 255.27 149.86)
 		)
 		(stroke
 			(width 0)
@@ -8647,7 +8832,7 @@
 	)
 	(wire
 		(pts
-			(xy 256.54 139.7) (xy 254 139.7)
+			(xy 257.81 139.7) (xy 255.27 139.7)
 		)
 		(stroke
 			(width 0)
@@ -8857,7 +9042,7 @@
 	)
 	(wire
 		(pts
-			(xy 254 147.32) (xy 254 148.59)
+			(xy 255.27 147.32) (xy 255.27 148.59)
 		)
 		(stroke
 			(width 0)
@@ -8954,6 +9139,16 @@
 			(type default)
 		)
 		(uuid "aa6723c8-3043-43c2-bf2d-90b0ae8aa6bf")
+	)
+	(wire
+		(pts
+			(xy 251.46 148.59) (xy 255.27 148.59)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "aa846025-518c-475b-8892-5a80ee10ac18")
 	)
 	(wire
 		(pts
@@ -9167,7 +9362,7 @@
 	)
 	(wire
 		(pts
-			(xy 250.19 148.59) (xy 254 148.59)
+			(xy 247.65 148.59) (xy 251.46 148.59)
 		)
 		(stroke
 			(width 0)
@@ -9437,6 +9632,16 @@
 	)
 	(wire
 		(pts
+			(xy 251.46 157.48) (xy 255.27 157.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d058c16e-97b8-4baa-9158-880073400f3d")
+	)
+	(wire
+		(pts
 			(xy 91.44 96.52) (xy 96.52 96.52)
 		)
 		(stroke
@@ -9507,7 +9712,7 @@
 	)
 	(wire
 		(pts
-			(xy 256.54 147.32) (xy 256.54 139.7)
+			(xy 257.81 147.32) (xy 257.81 139.7)
 		)
 		(stroke
 			(width 0)
@@ -9637,7 +9842,7 @@
 	)
 	(wire
 		(pts
-			(xy 256.54 157.48) (xy 254 157.48)
+			(xy 257.81 157.48) (xy 255.27 157.48)
 		)
 		(stroke
 			(width 0)
@@ -10076,7 +10281,7 @@
 		(uuid "1208ef4f-dd9d-40da-98db-8671a9dc37d5")
 	)
 	(label "UPS"
-		(at 250.19 148.59 0)
+		(at 247.65 148.59 0)
 		(effects
 			(font
 				(size 1.016 1.016)
@@ -11046,7 +11251,7 @@
 		(uuid "bb173eb3-84bb-42de-a06b-03ab436b07ea")
 	)
 	(label "GND"
-		(at 256.54 157.48 0)
+		(at 257.81 157.48 0)
 		(effects
 			(font
 				(size 1.016 1.016)
@@ -16835,7 +17040,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 254 143.51 180)
+		(at 255.27 143.51 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -16845,7 +17050,7 @@
 		(dnp no)
 		(uuid "5dba4ee5-255c-442a-bbf2-16bde575426e")
 		(property "Reference" "R27"
-			(at 246.38 141.732 0)
+			(at 247.65 141.732 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16855,8 +17060,8 @@
 				(justify right)
 			)
 		)
-		(property "Value" "10kΩ"
-			(at 246.38 144.272 0)
+		(property "Value" "68kΩ"
+			(at 247.65 144.272 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16867,7 +17072,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-			(at 255.778 143.51 90)
+			(at 257.048 143.51 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16878,7 +17083,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 254 143.51 0)
+			(at 255.27 143.51 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16889,7 +17094,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 254 143.51 0)
+			(at 255.27 143.51 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16900,7 +17105,7 @@
 			)
 		)
 		(property "KiLib_Generator" "resistor/THT"
-			(at 254 143.51 0)
+			(at 255.27 143.51 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18190,6 +18395,87 @@
 			(project "Growtent"
 				(path "/69246ba8-930a-41d9-9814-78cedb298b51"
 					(reference "TP4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:D_Zener")
+		(at 251.46 152.4 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "7b730c9a-1e87-408c-9c0d-ca34c523c907")
+		(property "Reference" "D17"
+			(at 245.364 151.892 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "3.3V"
+			(at 245.364 154.432 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Diode_THT:D_DO-35_SOD27_P10.16mm_Horizontal"
+			(at 251.46 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 251.46 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Zener diode"
+			(at 251.46 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "d046b87c-8246-4b16-a236-686067fe2c3c")
+		)
+		(pin "1"
+			(uuid "e1fd4685-ec2a-4758-ac5b-06333c93f733")
+		)
+		(instances
+			(project "Growtent"
+				(path "/69246ba8-930a-41d9-9814-78cedb298b51"
+					(reference "D17")
 					(unit 1)
 				)
 			)
@@ -21006,7 +21292,7 @@
 	)
 	(symbol
 		(lib_id "Connector:Screw_Terminal_01x02")
-		(at 264.16 147.32 0)
+		(at 265.43 147.32 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -21016,7 +21302,7 @@
 		(dnp no)
 		(uuid "9ff3e1be-8d41-407c-a12d-350ec878390a")
 		(property "Reference" "J27"
-			(at 262.382 141.732 0)
+			(at 263.652 141.732 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -21027,7 +21313,7 @@
 			)
 		)
 		(property "Value" "UPS"
-			(at 262.382 144.272 0)
+			(at 263.652 144.272 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -21038,7 +21324,7 @@
 			)
 		)
 		(property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MPT-0,5-2-2.54_1x02_P2.54mm_Horizontal"
-			(at 264.16 147.32 0)
+			(at 265.43 147.32 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21049,7 +21335,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 264.16 147.32 0)
+			(at 265.43 147.32 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21060,7 +21346,7 @@
 			)
 		)
 		(property "Description" "Generic screw terminal, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 264.16 147.32 0)
+			(at 265.43 147.32 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21071,7 +21357,7 @@
 			)
 		)
 		(property "KiLib_Generator" "terminal_block/Phoenix"
-			(at 264.16 147.32 0)
+			(at 265.43 147.32 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25214,7 +25500,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 254 153.67 180)
+		(at 255.27 153.67 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -25224,7 +25510,7 @@
 		(dnp no)
 		(uuid "fc37ef22-2462-481f-9c63-b67edccf622c")
 		(property "Reference" "R28"
-			(at 246.126 151.892 0)
+			(at 258.064 151.892 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -25235,7 +25521,7 @@
 			)
 		)
 		(property "Value" "10kΩ"
-			(at 246.126 154.432 0)
+			(at 258.064 154.432 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -25246,7 +25532,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-			(at 255.778 153.67 90)
+			(at 257.048 153.67 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25257,7 +25543,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 254 153.67 0)
+			(at 255.27 153.67 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25268,7 +25554,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 254 153.67 0)
+			(at 255.27 153.67 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25279,7 +25565,7 @@
 			)
 		)
 		(property "KiLib_Generator" "resistor/THT"
-			(at 254 153.67 0)
+			(at 255.27 153.67 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
