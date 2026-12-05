@@ -39366,7 +39366,7 @@
 			(justify left bottom)
 		)
 	)
-	(gr_text "Growtent Controller\n11/2026\nv1.1\nRafael Anunciada"
+	(gr_text "Growtent Controller\n12/2026\nv1.2\nRafael Anunciada"
 		(at 96.5 35.5 270)
 		(layer "F.SilkS")
 		(uuid "d269cde8-f3bf-4fd4-8e04-dca09efc4ba6")
