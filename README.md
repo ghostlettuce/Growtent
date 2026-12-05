@@ -62,6 +62,7 @@ gerbers/                 -> ficheiros de fabrico exportados (quando gerados)
 |---|---|---|
 | v1.0 | 2026 | Versão inicial: 8 relés, 8 entradas analógicas (2× ADS1115), 1× SHT31, boia, deteção de UPS, proteções de alimentação. |
 | v1.1 | 2026-11 | Buck converter 24V→5V integrado (fonte única), 2º SHT31 (exterior), LEDs de estado (5V/24V/heartbeat), buzzer de alerta, TVS adicional no rail de 24V. |
+| v1.2 | 2026-12 | Correção e adição de proteção do circuito de deteção de UPS |
 
 ## Fabricar a placa
 
